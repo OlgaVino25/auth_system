@@ -1,0 +1,32 @@
+from django.contrib import admin
+from .models import Role, BusinessElement, AccessRolesRules
+
+
+@admin.register(Role)
+class RoleAdmin(admin.ModelAdmin):
+    list_display = ("id", "name", "description")
+    search_fields = ("name",)
+
+
+@admin.register(BusinessElement)
+class BusinessElementAdmin(admin.ModelAdmin):
+    list_display = ("id", "name", "description")
+    search_fields = ("name",)
+
+
+@admin.register(AccessRolesRules)
+class AccessRolesRulesAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "role",
+        "element",
+        "read_permission",
+        "read_all_permission",
+        "create_permission",
+        "update_permission",
+        "update_all_permission",
+        "delete_permission",
+        "delete_all_permission",
+    )
+    list_filter = ("role", "element")
+    search_fields = ("role__name", "element__name")

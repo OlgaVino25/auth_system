@@ -1,0 +1,14 @@
+[project]
+name = "auth-system"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "bcrypt>=5.0.0",
+    "django>=6.0.3",
+    "djangorestframework>=3.17.1",
+    "environs>=15.0.1",
+    "psycopg2-binary>=2.9.11",
+    "requests>=2.33.1",
+]
